@@ -1287,6 +1287,8 @@
   "build.err.connection": "Conexión desconocida.",
   "build.err.plate-size": "No se genera: {name} no es un tamaño de placa. Una placa admite un espesor de hasta {maxT} mm y un ancho de hasta {maxW} mm, ambos mayores que 0.",
   "build.err.cut-to-nothing": "Las conexiones recortan este miembro por completo.",
+  "build.err.member-short": "Este miembro es demasiado corto para sus conexiones: las soldaduras y los pernos necesitan {min} mm de su longitud y tiene {l} mm.",
+  "build.err.member-short-side": "Este miembro es demasiado corto para sus conexiones: las soldaduras necesitan {min} mm de su longitud y su lado más corto, con los extremos cortados en ángulo, tiene {l} mm.",
   "build.err.hole-off": "{part}: un agujero queda fuera del extremo de la pieza.",
   "build.err.hole-steel": "{part}: un agujero no está completo sobre el acero: se sale de una orilla o entra en un despatín. La pieza no tiene plano de taller, archivo NC ni archivo de corte hasta que se mueva o se quite el agujero o se cambie la pieza.",
   "build.err.cope-fit": "{part}: un despatín no cabe: es demasiado hondo para el perfil o demasiado largo para la pieza, solo o junto con otro despatín. La pieza no tiene plano de taller ni archivo NC hasta que se cambie o se quite el despatín.",
