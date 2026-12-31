@@ -77,6 +77,7 @@ import { cleanSaddle } from './saddle.js';
 import { BASEPLATE_DEFAULTS, SIGNED_KEYS, isBeamEnd, DEFAULTS_OF, EN_EXTRA, UNWRITTEN, slimParams, membersOf, mainOf, plateSizeError, COUNT_KEYS, PARAM_LABELS } from './connections.js';
 import { lockGuard } from './lock.js';
 import { FOOTING_DEFAULTS, cleanFooting } from './rebar.js';
+import { settingError } from './connections.js';
 import { STAIR_DEFAULTS, cleanStair } from './stair.js';
 import { clean as plantClean } from './plantsteel/plantsteel.js';   // 0.13 FX.745: the plant steel generator (lib/plantsteel)
 import { cleanAnalysis } from './analysis.js';
@@ -851,6 +852,7 @@ class Tx {
     for (const [k, v] of Object.entries(params)) {
       if (!(k in next) && k in (EN_EXTRA[c.type] || {})) next[k] = EN_EXTRA[c.type][k];   // 0.13 FX.745: an EN check parameter is written only once it is set
       if (!(k in next) && UNWRITTEN[c.type]?.includes(k)) next[k] = DEFAULTS_OF[c.type][k];
+      if (typeof next[k] === 'number') { const why = settingError(c.type, k, Number(v)); if (why) throw new Error(why); }
       if (!Object.hasOwn(next, k)) continue;   // own names only: 'constructor' or 'toString' from an assistant is not a parameter
       // a count that is not whole and 1 or more is refused; the value the joint already holds (an older file, or a template of it) passes
       if (COUNT_KEYS.has(k) && Number(v) !== c.params[k] && !(Number.isInteger(Number(v)) && Number(v) >= 1)) throw new Error(t('model.err.count-1', { name: PARAM_LABELS[k] || k }));
